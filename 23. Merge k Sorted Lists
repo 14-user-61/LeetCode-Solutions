@@ -1,0 +1,25 @@
+public class Solution {
+    public ListNode MergeKLists(ListNode[] lists) {
+        if (lists == null || lists.Length == 0) {
+            return null;
+        }
+        PriorityQueue<ListNode, int> minHeap = new PriorityQueue<ListNode, int>();
+        foreach (ListNode head in lists) {
+            if (head != null) {
+                minHeap.Enqueue(head, head.val);
+            }
+        }
+        ListNode dummyHead = new ListNode(0);
+        ListNode current = dummyHead;
+        while (minHeap.Count > 0) {
+            ListNode minNode = minHeap.Dequeue();
+
+            current.next = minNode;
+            current = current.next;
+            if (minNode.next != null) {
+                minHeap.Enqueue(minNode.next, minNode.next.val);
+            }
+        }
+        return dummyHead.next;
+    }
+}
